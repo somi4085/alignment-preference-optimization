@@ -1,0 +1,56 @@
+[
+    {
+        "region": "DPO_POLICY_FORWARD",
+        "found": true,
+        "calls": 6,
+        "self_cpu_time_ms": 199.51369999997564,
+        "total_cpu_time_ms": 2582.4817,
+        "average_cpu_time_ms": 430.41361666666666,
+        "self_cpu_memory_mb": -639.0201206207275
+    },
+    {
+        "region": "DPO_REFERENCE_FORWARD",
+        "found": true,
+        "calls": 6,
+        "self_cpu_time_ms": 133.53330000000133,
+        "total_cpu_time_ms": 1965.7757999999994,
+        "average_cpu_time_ms": 327.6292999999999,
+        "self_cpu_memory_mb": -1231.7983207702637
+    },
+    {
+        "region": "DPO_LOSS",
+        "found": true,
+        "calls": 3,
+        "self_cpu_time_ms": 1.0009999999967403,
+        "total_cpu_time_ms": 5.7392999999998136,
+        "average_cpu_time_ms": 1.9130999999999379,
+        "self_cpu_memory_mb": -4.863739013671875e-05
+    },
+    {
+        "region": "DPO_BACKWARD",
+        "found": true,
+        "calls": 3,
+        "self_cpu_time_ms": 69.43620000002976,
+        "total_cpu_time_ms": 4381.4430999999995,
+        "average_cpu_time_ms": 1460.4810333333332,
+        "self_cpu_memory_mb": -1.1444091796875e-05
+    },
+    {
+        "region": "DPO_OPTIMIZER_STEP",
+        "found": true,
+        "calls": 3,
+        "self_cpu_time_ms": 0.6091999999992549,
+        "total_cpu_time_ms": 1899.7381999999998,
+        "average_cpu_time_ms": 633.2460666666665,
+        "self_cpu_memory_mb": 0.0
+    },
+    {
+        "region": "DPO_COMPLETE_TRAIN_STEP",
+        "found": true,
+        "calls": 3,
+        "self_cpu_time_ms": 44.50489999999851,
+        "total_cpu_time_ms": 11193.694099999999,
+        "average_cpu_time_ms": 3731.231366666667,
+        "self_cpu_memory_mb": -0.013314247131347656
+    }
+]

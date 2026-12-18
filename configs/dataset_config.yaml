@@ -1,0 +1,88 @@
+
+# ==========================================
+# Dataset Configuration
+# Project: Alignment and Preference Optimization
+# ==========================================
+
+dataset:
+  name: "custom_preference_dataset"
+  format: "jsonl"
+
+  paths:
+    raw_dir: "data/raw"
+    processed_dir: "data/processed"
+    preference_dir: "data/preference"
+    evaluation_dir: "data/evaluation"
+
+    preference_file: "data/preference/preferences.jsonl"
+    train_file: "data/processed/train.jsonl"
+    validation_file: "data/processed/validation.jsonl"
+    test_file: "data/processed/test.jsonl"
+
+  fields:
+    prompt: "prompt"
+    chosen: "chosen"
+    rejected: "rejected"
+
+  validation:
+    enabled: true
+    required_fields:
+      - "prompt"
+      - "chosen"
+      - "rejected"
+
+    reject_empty_values: true
+    reject_missing_fields: true
+    reject_duplicate_records: false
+    min_prompt_length: 1
+    min_response_length: 1
+
+  splitting:
+    enabled: true
+    train_ratio: 0.80
+    validation_ratio: 0.10
+    test_ratio: 0.10
+    random_seed: 42
+    shuffle_before_split: true
+
+  preprocessing:
+    lowercase: false
+    strip_whitespace: true
+    remove_empty_records: true
+    max_prompt_length: 512
+    max_response_length: 512
+    truncation: true
+
+  tokenization:
+    tokenizer_name: "openai-community/gpt2"
+    padding: true
+    truncation: true
+    max_length: 512
+    add_special_tokens: true
+
+  loading:
+    batch_size: 4
+    shuffle: true
+    num_workers: 0
+    pin_memory: false
+    drop_last: false
+
+  preference:
+    chosen_field: "chosen"
+    rejected_field: "rejected"
+    require_both_responses: true
+
+  reproducibility:
+    seed: 42
+    deterministic: true
+
+  output:
+    save_processed_data: true
+    save_format: "jsonl"
+    overwrite_existing: false
+
+logging:
+  log_dataset_size: true
+  log_invalid_records: true
+  log_split_statistics: true
+  log_preprocessing_summary: true

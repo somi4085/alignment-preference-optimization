@@ -1,0 +1,81 @@
+
+# ==========================================
+# PPO Configuration
+# Project: Alignment and Preference Optimization
+# ==========================================
+
+ppo:
+  algorithm: "PPO"
+
+  training:
+    epochs: 3
+    batch_size: 4
+    mini_batch_size: 2
+    ppo_epochs: 4
+    learning_rate: 0.00001
+    weight_decay: 0.01
+    gradient_accumulation_steps: 1
+    max_grad_norm: 1.0
+    seed: 42
+
+  clipping:
+    policy_clip_range: 0.2
+    value_clip_range: 0.2
+    max_grad_norm: 1.0
+
+  kl_control:
+    enabled: true
+    initial_kl_coefficient: 0.2
+    target_kl: 0.1
+    adaptive: true
+    horizon: 10000
+
+  reward:
+    reward_model_checkpoint: "models/reward_model"
+    normalize_rewards: false
+    clip_rewards: false
+    reward_clip_range: 5.0
+
+  generation:
+    max_new_tokens: 64
+    do_sample: true
+    temperature: 0.7
+    top_p: 0.9
+    top_k: 50
+    repetition_penalty: 1.0
+
+  optimization:
+    optimizer: "AdamW"
+    scheduler: "linear"
+    warmup_steps: 100
+    use_mixed_precision: false
+    gradient_checkpointing: false
+
+  evaluation:
+    enabled: true
+    evaluation_steps: 100
+    metrics:
+      - "mean_reward"
+      - "mean_kl"
+      - "policy_loss"
+      - "value_loss"
+      - "clip_fraction"
+
+  checkpoint:
+    save_dir: "checkpoints/ppo"
+    save_every_steps: 500
+    save_optimizer: true
+    save_scheduler: true
+    save_best_only: false
+
+  hardware:
+    device: "auto"
+    use_cuda_if_available: true
+
+logging:
+  log_rewards: true
+  log_kl_divergence: true
+  log_policy_loss: true
+  log_value_loss: true
+  log_gradient_norm: true
+  log_learning_rate: true

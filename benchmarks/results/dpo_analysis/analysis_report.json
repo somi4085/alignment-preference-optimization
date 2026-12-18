@@ -1,0 +1,64 @@
+{
+    "benchmark": "dpo_training",
+    "model_name": "openai-community/gpt2",
+    "device": "cpu",
+    "configuration": {
+        "batch_sizes": [
+            1,
+            2
+        ],
+        "warmup_iterations": 2,
+        "benchmark_iterations": 3,
+        "beta": 0.1,
+        "learning_rate": 1e-05,
+        "max_length": 256,
+        "gradient_accumulation_steps": 1,
+        "seed": 42
+    },
+    "analysis": [
+        {
+            "batch_size": 1,
+            "processed_samples": 3,
+            "optimizer_steps": 5,
+            "latency_mean": 4707.178,
+            "latency_median": 3463.962,
+            "latency_min": 3441.023,
+            "latency_max": 7216.549,
+            "latency_p95": 6841.291,
+            "throughput": 0.212,
+            "loss": 0.436011,
+            "preference_accuracy": 1.0,
+            "chosen_reward": -0.317015,
+            "rejected_reward": -0.957066,
+            "reward_margin": 0.640051,
+            "gradient_norm": 54.778361,
+            "cpu_usage": 189.9,
+            "ram_before": 2654.93,
+            "ram_after": 2724.47,
+            "ram_delta": 69.54,
+            "gpu_peak": null
+        },
+        {
+            "batch_size": 2,
+            "processed_samples": 6,
+            "optimizer_steps": 5,
+            "latency_mean": 13371.816,
+            "latency_median": 10400.278,
+            "latency_min": 7387.119,
+            "latency_max": 22328.05,
+            "latency_p95": 21135.273,
+            "throughput": 0.15,
+            "loss": 0.383925,
+            "preference_accuracy": 1.0,
+            "chosen_reward": -0.81917,
+            "rejected_reward": -2.293756,
+            "reward_margin": 1.474587,
+            "gradient_norm": 42.291565,
+            "cpu_usage": 157.7,
+            "ram_before": 2490.7,
+            "ram_after": 2831.71,
+            "ram_delta": 341.01,
+            "gpu_peak": null
+        }
+    ]
+}

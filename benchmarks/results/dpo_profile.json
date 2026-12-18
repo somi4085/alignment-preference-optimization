@@ -1,0 +1,80 @@
+{
+    "profile": "dpo_training",
+    "model_name": "openai-community/gpt2",
+    "device": "cpu",
+    "torch_version": "2.14.1+cpu",
+    "configuration": {
+        "batch_size": 1,
+        "warmup_steps": 1,
+        "measured_steps": 2,
+        "max_length": 256,
+        "num_samples": 4,
+        "cpu_threads": 2
+    },
+    "timings": {
+        "tokenization": {
+            "calls": 4,
+            "mean_ms": 3.6819249999098247,
+            "median_ms": 2.2579500000574626,
+            "min_ms": 1.9400000001041917,
+            "max_ms": 8.271799999420182,
+            "total_ms": 14.727699999639299
+        },
+        "policy_forward": {
+            "calls": 4,
+            "mean_ms": 680.6071250000514,
+            "median_ms": 705.5743000000803,
+            "min_ms": 340.46029999990424,
+            "max_ms": 970.8196000001408,
+            "total_ms": 2722.4285000002055
+        },
+        "reference_forward": {
+            "calls": 4,
+            "mean_ms": 467.9616749995148,
+            "median_ms": 453.6914999994224,
+            "min_ms": 256.2951999998404,
+            "max_ms": 708.168499999374,
+            "total_ms": 1871.8466999980592
+        },
+        "dpo_loss": {
+            "calls": 2,
+            "mean_ms": 0.4468500001166831,
+            "median_ms": 0.4468500001166831,
+            "min_ms": 0.34950000008393545,
+            "max_ms": 0.5442000001494307,
+            "total_ms": 0.8937000002333662
+        },
+        "backward": {
+            "calls": 2,
+            "mean_ms": 2289.052050000464,
+            "median_ms": 2289.052050000464,
+            "min_ms": 1443.525700000464,
+            "max_ms": 3134.578400000464,
+            "total_ms": 4578.104100000928
+        },
+        "gradient_clipping": {
+            "calls": 2,
+            "mean_ms": 80.93159999998534,
+            "median_ms": 80.93159999998534,
+            "min_ms": 70.08020000012039,
+            "max_ms": 91.78299999985029,
+            "total_ms": 161.86319999997067
+        },
+        "optimizer_step": {
+            "calls": 2,
+            "mean_ms": 747.4763000000166,
+            "median_ms": 747.4763000000166,
+            "min_ms": 492.38470000000234,
+            "max_ms": 1002.5679000000309,
+            "total_ms": 1494.9526000000333
+        },
+        "total_train_step": {
+            "calls": 2,
+            "mean_ms": 5433.6081499996,
+            "median_ms": 5433.6081499996,
+            "min_ms": 3366.7946999994456,
+            "max_ms": 7500.421599999754,
+            "total_ms": 10867.2162999992
+        }
+    }
+}

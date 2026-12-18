@@ -1,0 +1,19 @@
+{
+    "benchmark": "dpo_deep_profile",
+    "model_name": "openai-community/gpt2",
+    "device": "cpu",
+    "batch_size": 1,
+    "dataset_samples": 8,
+    "warmup_steps": 2,
+    "profiled_steps": 3,
+    "max_length": 256,
+    "total_profile_time_ms": 12461.952900001052,
+    "average_profile_step_ms": 4153.98430000035,
+    "gpu_peak_memory_mb": null,
+    "outputs": {
+        "cpu_operator_profile": "benchmarks\\results\\dpo_deep_profile\\cpu_operator_profile.txt",
+        "memory_operator_profile": "benchmarks\\results\\dpo_deep_profile\\memory_operator_profile.txt",
+        "chrome_trace": "benchmarks\\results\\dpo_deep_profile\\dpo_trace.json",
+        "operator_shapes": "benchmarks\\results\\dpo_deep_profile\\operator_shapes.txt"
+    }
+}

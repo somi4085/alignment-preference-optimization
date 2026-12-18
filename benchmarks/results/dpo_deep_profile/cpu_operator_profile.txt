@@ -1,0 +1,45 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg       CPU Mem  Self CPU Mem    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                               aten::mm        33.22%        3.475s        33.23%        3.476s       5.793ms       3.13 GB       3.13 GB           600  
+                                            aten::addmm        16.37%        1.713s        16.92%        1.770s       3.073ms     374.62 MB     374.62 MB           576  
+                                         DPO_TRAIN_STEP         4.07%     425.632ms       100.00%       10.461s        3.487s     474.70 MB      -1.83 GB             3  
+                                             aten::add_         4.06%     424.831ms         4.24%     443.245ms     285.229us           0 B      -3.47 KB          1554  
+                                             aten::mul_         3.87%     404.449ms         4.03%     421.221ms     316.232us           0 B      -3.47 KB          1332  
+                                       aten::bernoulli_         3.74%     391.735ms         3.74%     391.735ms       1.765ms           0 B           0 B           222  
+                                              aten::mul         3.01%     314.558ms         3.24%     338.985ms     181.664us       1.46 GB       1.46 GB          1866  
+                                         aten::addcdiv_         2.66%     278.443ms         2.66%     278.443ms     627.123us           0 B           0 B           444  
+                                              aten::div         2.42%     252.714ms         2.51%     262.130ms     586.421us       1.39 GB       1.39 GB           447  
+                                             aten::sqrt         2.40%     250.610ms         2.40%     250.610ms     564.436us       1.39 GB       1.39 GB           444  
+                                            aten::lerp_         2.13%     222.828ms         2.13%     222.828ms     501.864us           0 B           0 B           444  
+                                         aten::addcmul_         1.95%     204.487ms         1.95%     204.487ms     460.557us           0 B           0 B           444  
+                                              aten::add         1.75%     182.624ms         1.78%     185.819ms     247.758us     862.39 MB     862.39 MB           750  
+                                            aten::fill_         1.62%     169.861ms         1.62%     169.916ms     255.129us           0 B           0 B           666  
+                                              aten::bmm         1.24%     129.515ms         1.24%     129.732ms     300.305us     162.76 MB     162.76 MB           432  
+                               aten::linalg_vector_norm         1.02%     106.213ms         1.02%     106.746ms     238.806us       1.75 KB       1.75 KB           447  
+                              Optimizer.step#AdamW.step         0.95%      99.361ms        16.91%        1.769s     589.823ms           0 B      -2.78 GB             3  
+    autograd::engine::evaluate_function: AddmmBackward0         0.90%      94.046ms        19.77%        2.068s       7.180ms     785.64 MB      -1.28 GB           288  
+                                            aten::copy_         0.88%      92.191ms         0.88%      92.191ms      20.178us           0 B           0 B          4569  
+                                     aten::_log_softmax         0.88%      92.178ms         0.88%      92.178ms       7.682ms     224.69 MB     224.69 MB            12  
+autograd::engine::evaluate_function: EmbeddingBackwa...         0.84%      88.192ms         3.91%     409.378ms      34.115ms       7.26 MB      -1.30 GB            12  
+       autograd::engine::evaluate_function: MmBackward0         0.80%      83.721ms         9.60%        1.004s     167.411ms     769.93 MB    -115.23 MB             6  
+                                            aten::empty         0.64%      67.270ms         0.64%      67.270ms      25.423us       1.29 GB       1.29 GB          2646  
+      autograd::engine::evaluate_function: BmmBackward0         0.60%      62.914ms         1.47%     154.093ms       1.070ms     -60.57 MB    -162.76 MB           144  
+                                             aten::tanh         0.53%      55.828ms         0.53%      55.828ms     387.694us     166.50 MB     166.50 MB           144  
+                                              aten::pow         0.50%      52.666ms         0.51%      52.891ms     244.867us     249.75 MB     249.75 MB           216  
+                                              aten::cat         0.46%      47.698ms         0.51%      52.916ms     145.775us     145.69 MB     145.69 MB           363  
+                       aten::_log_softmax_backward_data         0.45%      46.958ms         0.45%      46.958ms       7.826ms     112.35 MB     112.35 MB             6  
+      aten::_scaled_dot_product_flash_attention_for_cpu         0.42%      44.426ms         0.47%      48.881ms     678.907us      21.14 MB      -2.89 MB            72  
+      autograd::engine::evaluate_function: MulBackward0         0.39%      41.142ms         1.50%     157.306ms     301.352us    -124.74 MB    -624.10 MB           522  
+                                         aten::_to_copy         0.36%      37.984ms         0.60%      63.034ms      17.013us      29.39 KB           0 B          3705  
+                                              aten::sum         0.32%      33.739ms         0.34%      35.752ms     105.464us       1.90 MB       1.89 MB           339  
+                                aten::native_layer_norm         0.25%      26.372ms         0.80%      83.993ms     279.978us      86.94 MB           0 B           300  
+                                             aten::view         0.25%      25.789ms         0.25%      25.789ms       6.592us           0 B           0 B          3912  
+                    Optimizer.zero_grad#AdamW.zero_grad         0.25%      25.646ms         0.25%      25.646ms       8.549ms    -949.40 MB    -949.40 MB             3  
+                                         aten::_softmax         0.24%      25.293ms         0.24%      25.293ms     351.294us      39.75 MB      39.75 MB            72  
+                       aten::native_layer_norm_backward         0.23%      23.806ms         0.26%      27.159ms     181.063us      44.24 MB      -1.76 MB           150  
+autograd::engine::evaluate_function: NativeLayerNorm...         0.22%      22.568ms         0.56%      58.956ms     393.041us     -84.66 MB    -128.90 MB           150  
+                                    aten::tanh_backward         0.17%      18.289ms         0.17%      18.289ms     254.011us      83.25 MB      83.25 MB            72  
+                                               aten::to         0.17%      17.265ms         0.77%      80.299ms      16.163us      29.39 KB           0 B          4968  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 10.461s

@@ -1,0 +1,139 @@
+{
+    "benchmark": "reward_model",
+    "timestamp": "2026-12-18T01:54:29.461330+00:00",
+    "model_name": "openai-community/gpt2",
+    "checkpoint": null,
+    "device": "cpu",
+    "torch_version": "2.14.1+cpu",
+    "cuda_available": false,
+    "configuration": {
+        "num_samples": 64,
+        "warmup_iterations": 10,
+        "benchmark_iterations": 30,
+        "max_length": 128,
+        "padding": "max_length",
+        "padding_side": "right",
+        "batch_sizes": [
+            1,
+            2,
+            4,
+            8
+        ],
+        "input_format": "prompt + response",
+        "tokenization_included_in_latency": false
+    },
+    "results": [
+        {
+            "batch_size": 1,
+            "benchmark_iterations": 30,
+            "processed_samples": 30,
+            "total_time_seconds": 6.317,
+            "latency_ms": {
+                "mean": 210.502,
+                "median": 206.234,
+                "min": 173.73,
+                "max": 269.675,
+                "p95": 249.53
+            },
+            "average_batch_latency_ms": 210.502,
+            "average_sample_latency_ms": 210.502,
+            "throughput_samples_per_second": 4.75,
+            "cpu_usage_percent": 198.0,
+            "ram": {
+                "before_mb": 829.56,
+                "after_mb": 831.61,
+                "delta_mb": 2.05
+            },
+            "gpu_memory": {
+                "allocated_mb": null,
+                "reserved_mb": null,
+                "peak_allocated_mb": null,
+                "peak_incremental_mb": null
+            }
+        },
+        {
+            "batch_size": 2,
+            "benchmark_iterations": 30,
+            "processed_samples": 60,
+            "total_time_seconds": 13.385,
+            "latency_ms": {
+                "mean": 446.092,
+                "median": 430.656,
+                "min": 349.003,
+                "max": 646.807,
+                "p95": 604.654
+            },
+            "average_batch_latency_ms": 446.092,
+            "average_sample_latency_ms": 223.046,
+            "throughput_samples_per_second": 4.48,
+            "cpu_usage_percent": 194.6,
+            "ram": {
+                "before_mb": 854.8,
+                "after_mb": 836.19,
+                "delta_mb": -18.61
+            },
+            "gpu_memory": {
+                "allocated_mb": null,
+                "reserved_mb": null,
+                "peak_allocated_mb": null,
+                "peak_incremental_mb": null
+            }
+        },
+        {
+            "batch_size": 4,
+            "benchmark_iterations": 30,
+            "processed_samples": 120,
+            "total_time_seconds": 28.7317,
+            "latency_ms": {
+                "mean": 957.65,
+                "median": 948.371,
+                "min": 833.997,
+                "max": 1257.454,
+                "p95": 1133.063
+            },
+            "average_batch_latency_ms": 957.65,
+            "average_sample_latency_ms": 239.413,
+            "throughput_samples_per_second": 4.18,
+            "cpu_usage_percent": 197.2,
+            "ram": {
+                "before_mb": 876.22,
+                "after_mb": 863.12,
+                "delta_mb": -13.09
+            },
+            "gpu_memory": {
+                "allocated_mb": null,
+                "reserved_mb": null,
+                "peak_allocated_mb": null,
+                "peak_incremental_mb": null
+            }
+        },
+        {
+            "batch_size": 8,
+            "benchmark_iterations": 30,
+            "processed_samples": 240,
+            "total_time_seconds": 56.4914,
+            "latency_ms": {
+                "mean": 1882.96,
+                "median": 1840.863,
+                "min": 1716.41,
+                "max": 2410.847,
+                "p95": 2210.797
+            },
+            "average_batch_latency_ms": 1882.96,
+            "average_sample_latency_ms": 235.37,
+            "throughput_samples_per_second": 4.25,
+            "cpu_usage_percent": 197.4,
+            "ram": {
+                "before_mb": 776.03,
+                "after_mb": 709.36,
+                "delta_mb": -66.67
+            },
+            "gpu_memory": {
+                "allocated_mb": null,
+                "reserved_mb": null,
+                "peak_allocated_mb": null,
+                "peak_incremental_mb": null
+            }
+        }
+    ]
+}
